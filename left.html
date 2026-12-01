@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炫酷科技感功能選單</title>
+    <style>
+        :root {
+            --bg-color: #0d0e15;
+            --text-color: #ffffff;
+            --neon-blue: #00f0ff;
+            --neon-purple: #bd00ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 選單外殼容器 */
+        .nav-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+        }
+
+        /* 選單清單 */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 項目樣式 */
+        .nav-item {
+            position: relative;
+        }
+
+        /* 超連結基本樣式 */
+        .nav-link {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            padding: 15px 30px;
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.4s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        /* 滑鼠懸停時文字變亮 */
+        .nav-link:hover {
+            color: var(--text-color);
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+
+        /* 點擊時的微縮放反饋 */
+        .nav-link:active {
+            transform: scale(0.95);
+        }
+
+        /* 炫酷流體跟隨發光背景 */
+        .glow-indicator {
+            position: absolute;
+            height: calc(100% - 20px);
+            top: 10px;
+            left: 0;
+            border-radius: 30px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            box-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-purple);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-container">
+        <!-- 動態發光背景塊 -->
+        <div class="glow-indicator" id="glowIndicator"></div>
+        
+        <!-- 功能選單 -->
+        <ul class="nav-menu">
+            <!-- 請將 data-url 替換成你想跳轉的網頁網址 -->
+            <li class="nav-item"><a class="nav-link" data-url="https://google.com">蘇楷程的選單</a></li>
+            <li class="nav-item"><a class="nav-link" data-url="https://notebook.google.com/notebook/9677f3b2-f885-41f0-b665-b43011b10f96/preview">成績查詢</a></li>
+            <li class="nav-item"><a class="nav-link" data-url="#products">首頁</a></li>
+            <li class="nav-item"><a class="nav-link" data-url="https://www.uch.edu.tw/">健行</a></li>
+            <li class="nav-item"><a class="nav-link" data-url="#contact">聯絡客服</a></li>
+        </ul>
+    </div>
+
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+        const indicator = document.getElementById('glowIndicator');
+
+        // 動態計算並移動發光背景
+        function moveIndicator(element) {
+            const parentRect = element.closest('.nav-container').getBoundingClientRect();
+            const elementRect = element.getBoundingClientRect();
+            
+            // 計算相對位置與寬度
+            const leftPosition = elementRect.left - parentRect.left;
+            
+            indicator.style.width = `${elementRect.width}px`;
+            indicator.style.left = `${leftPosition}px`;
+            indicator.style.opacity = '1';
+        }
+
+        // 滑鼠移入：發光塊跟隨
+        links.forEach(link => {
+            link.addEventListener('mouseenter', (e) => {
+                moveIndicator(e.target);
+            });
+            
+            // 點擊事件：執行網頁跳轉
+            link.addEventListener('click', (e) => {
+                e.preventDefault(); // 阻止預設行為
+                const targetUrl = e.target.getAttribute('data-url');
+                
+                // 炫酷點擊延時跳轉（讓使用者看完點擊動畫，體驗更好）
+                setTimeout(() => {
+                    //window.location.href = targetUrl;
+ 		    //window.open(targetUrl, '_blank');
+			window.open(targetUrl, 'rf');
+                }, 300); 
+            });
+        });
+
+        // 滑鼠移出選單容器：發光塊隱藏
+        document.querySelector('.nav-container').addEventListener('mouseleave', () => {
+            indicator.style.opacity = '0';
+        });
+    </script>
+
+</body>
+</html>
